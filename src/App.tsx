@@ -28,7 +28,6 @@ function App() {
         onComplete={(device) => {
           if (device) {
             setConnectedDevice(device);
-            setCurrentPage("Análisis en tiempo real");
           }
           setOnboardingComplete(true);
         }}

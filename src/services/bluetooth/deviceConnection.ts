@@ -1,4 +1,7 @@
+import { isTauri } from "@tauri-apps/api/core";
+
 export const AIRLYTICS_BLE_SERVICE_UUID = "7b2e0001-6d3a-4f8c-9a21-4d8f2b6c1000";
+const ANDROID_BLE_SCAN_TIMEOUT_MS = 10000;
 
 type BluetoothRequestOptions = {
   filters?: Array<{ services: string[] }>;
@@ -15,6 +18,7 @@ export type BluetoothPeripheral = {
   id: string;
   name?: string | null;
   gatt?: BluetoothGatt | null;
+  backend?: "android-native";
 };
 
 type BluetoothApi = {
@@ -26,6 +30,88 @@ export class BluetoothDeviceConnectionError extends Error {
     super(message);
     this.name = "BluetoothDeviceConnectionError";
   }
+}
+
+export function usesAndroidNativeBluetooth(): boolean {
+  return isTauri() && /Android/i.test(navigator.userAgent);
+}
+
+export async function scanAirlyticsDevices(
+  showAllDevices = false,
+): Promise<BluetoothPeripheral[]> {
+  const ble = await import("@mnlphlp/plugin-blec");
+  if (!(await ble.checkPermissions(true))) {
+    throw new BluetoothDeviceConnectionError(
+      "Se necesitan permisos de Bluetooth para buscar dispositivos. Revisa los permisos de Airlytics.",
+    );
+  }
+
+  if ((await ble.getAdapterState()) === "Off") {
+    await ble.enableBluetooth();
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      if ((await ble.getAdapterState()) !== "Off") break;
+      await new Promise((resolve) => window.setTimeout(resolve, 300));
+    }
+    if ((await ble.getAdapterState()) === "Off") {
+      throw new BluetoothDeviceConnectionError(
+        "Bluetooth está apagado. Actívalo e intenta buscar de nuevo.",
+      );
+    }
+  }
+
+  const discovered = new Map<string, { id: string; name: string | null; services: string[] }>();
+  try {
+    await ble.startScan((devices) => {
+      for (const device of devices) {
+        const existing = discovered.get(device.address);
+        discovered.set(device.address, {
+          id: device.address,
+          name: device.name || existing?.name || null,
+          services: [...new Set([...(existing?.services ?? []), ...device.services])],
+        });
+      }
+    }, ANDROID_BLE_SCAN_TIMEOUT_MS);
+  } catch (error) {
+    throw describeBluetoothError(error, "No se pudo buscar dispositivos Bluetooth.");
+  }
+
+  return [...discovered.values()]
+    .filter(
+      (device) =>
+        showAllDevices ||
+        device.services.some(
+          (service) => service.toLowerCase() === AIRLYTICS_BLE_SERVICE_UUID,
+        ),
+    )
+    .map(({ id, name }) => ({ id, name, backend: "android-native" }));
+}
+
+export async function connectScannedAndroidDevice(
+  device: BluetoothPeripheral,
+): Promise<BluetoothPeripheral> {
+  if (device.backend !== "android-native") {
+    throw new BluetoothDeviceConnectionError("El dispositivo no pertenece a la búsqueda de Android.");
+  }
+
+  try {
+    const ble = await import("@mnlphlp/plugin-blec");
+    await ble.connect(device.id, null);
+    return device;
+  } catch (error) {
+    throw describeBluetoothError(error, "No se pudo conectar con el dispositivo.");
+  }
+}
+
+export async function disconnectAirlyticsDevice(
+  device: BluetoothPeripheral,
+): Promise<void> {
+  if (device.backend === "android-native") {
+    const ble = await import("@mnlphlp/plugin-blec");
+    await ble.disconnect(device.id);
+    return;
+  }
+
+  device.gatt?.disconnect?.();
 }
 
 function getBluetoothApi(): BluetoothApi {

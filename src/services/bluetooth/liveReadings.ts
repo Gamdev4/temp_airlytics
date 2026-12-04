@@ -38,8 +38,7 @@ function isGattServer(value: unknown): value is GattServer {
   );
 }
 
-function decodeContent(value: DataView): string {
-  const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+function decodeContent(bytes: Uint8Array): string {
   const text = new TextDecoder().decode(bytes).replace(/\0+$/, "").trim();
   if (!text) return "(sin contenido)";
   try {
@@ -52,6 +51,33 @@ function decodeContent(value: DataView): string {
 export async function openAirlyticsLiveReadings(device: BluetoothPeripheral): Promise<{
   read: () => Promise<LiveReading[]>;
 }> {
+  if (device.backend === "android-native") {
+    const ble = await import("@mnlphlp/plugin-blec");
+    const connection = ble.connection(device.id);
+    return {
+      async read() {
+        const readings: LiveReading[] = [];
+        for (const { uuid, shortUuid } of characteristics) {
+          try {
+            const value = await connection.read(uuid, AIRLYTICS_BLE_SERVICE_UUID);
+            readings.push({
+              uuid: shortUuid,
+              content: decodeContent(new Uint8Array(value)),
+              error: null,
+            });
+          } catch (error) {
+            readings.push({
+              uuid: shortUuid,
+              content: null,
+              error: error instanceof Error ? error.message : String(error),
+            });
+          }
+        }
+        return readings;
+      },
+    };
+  }
+
   if (!device?.gatt) {
     throw new Error("No hay un dispositivo Airlytics conectado. Ve a Conectar y vincula el ESP32.");
   }
@@ -68,9 +94,12 @@ export async function openAirlyticsLiveReadings(device: BluetoothPeripheral): Pr
       for (const { uuid, shortUuid } of characteristics) {
         try {
           const characteristic = await service.getCharacteristic(uuid);
+          const value = await characteristic.readValue();
           readings.push({
             uuid: shortUuid,
-            content: decodeContent(await characteristic.readValue()),
+            content: decodeContent(
+              new Uint8Array(value.buffer, value.byteOffset, value.byteLength),
+            ),
             error: null,
           });
         } catch (error) {

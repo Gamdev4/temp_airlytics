@@ -1,4 +1,8 @@
-import type { BluetoothPeripheral } from "../services/bluetooth/deviceConnection";
+import { useState } from "react";
+import {
+  disconnectAirlyticsDevice,
+  type BluetoothPeripheral,
+} from "../services/bluetooth/deviceConnection";
 import { DevicePairing } from "./DevicePairing";
 
 export function ConnectionPage({
@@ -12,9 +16,17 @@ export function ConnectionPage({
   onDisconnected: () => void;
   onGoToLive: () => void;
 }) {
-  function disconnect() {
-    device?.gatt?.disconnect?.();
-    onDisconnected();
+  const [disconnectError, setDisconnectError] = useState("");
+
+  async function disconnect() {
+    if (!device) return;
+    try {
+      await disconnectAirlyticsDevice(device);
+      setDisconnectError("");
+      onDisconnected();
+    } catch (error) {
+      setDisconnectError(error instanceof Error ? error.message : String(error));
+    }
   }
 
   return (
@@ -33,8 +45,9 @@ export function ConnectionPage({
           <p className="mt-1 break-all font-mono text-xs text-[#899a8f]">{device.id}</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <button className="primary-button" onClick={onGoToLive} type="button">Ver análisis en tiempo real</button>
-            <button className="secondary-button" onClick={disconnect} type="button">Desconectar</button>
+            <button className="secondary-button" onClick={() => void disconnect()} type="button">Desconectar</button>
           </div>
+          {disconnectError && <p className="pairing-error mt-3" role="alert">{disconnectError}</p>}
         </article>
       ) : (
         <DevicePairing onConnected={onConnected} />

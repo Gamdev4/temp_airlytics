@@ -380,7 +380,6 @@ export function AnalysisPage() {
       {error && <p className="mb-5 rounded-xl border border-[#ff9a89]/25 bg-[#ff9a89]/[0.07] p-4 text-sm text-[#ffab9d]" role="alert">{error}</p>}
       {!records && !error && (
         <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.025] px-5 py-12 text-center">
-          <p className="text-2xl" aria-hidden="true">⌁</p>
           <h2 className="mt-3 text-base font-semibold">Carga un archivo CSV</h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#91a096]">
             Se aceptan columnas de fecha, PM1.0, PM2.5, PM10, temperatura, humedad, latitud, longitud y altitud.

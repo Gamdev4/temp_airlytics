@@ -343,7 +343,6 @@ button:focus-visible {
   border: 1px solid transparent;
   border-radius: 12px;
   background: var(--onboarding-peach);
-  color: #2a211b;
   cursor: pointer;
   font-size: 13px;
   font-weight: 700;
