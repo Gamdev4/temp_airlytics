@@ -9,4 +9,5 @@ export type HomeSection = {
 export type NavigationItem = {
   label: string;
   icon: string;
+  page?: string;
 };

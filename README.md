@@ -2,15 +2,15 @@
 
 This template should help get you started developing with Tauri, React and Typescript in Vite.
 
-## BLE Wi-Fi provisioning
+## BLE live readings
 
-The Wi-Fi provisioning step uses Web Bluetooth GATT and write-with-response for the SSID, password, and commands. An encrypted SSID/password write may trigger the operating system's Bluetooth pairing prompt; the app retries that write once. If GATT reports that the device is not paired, the app offers Windows Bluetooth settings and a manual discovery retry. Web Bluetooth does not expose a cross-platform API to start pairing explicitly, so a native pairing bridge remains a TODO on each desktop platform:
+The app connects to the Airlytics BLE service `7b2e0001-6d3a-4f8c-9a21-4d8f2b6c1000` and reads characteristics `7b2e0002` through `7b2e0006` every two seconds. Values are displayed locally in the real-time analysis section; no network or account setup is required.
 
-- Windows: add and validate a Windows BLE pairing flow, then retry after pairing completes.
-- macOS: add and validate a CoreBluetooth pairing flow, then retry after pairing completes.
-- Linux: add and validate a BlueZ pairing flow, then retry after pairing completes.
+## Local AI analysis
 
-If the operating system does not show a pairing prompt, pair the ESP32 in its Bluetooth settings and retry in the app.
+The Analysis page can send questions about a loaded CSV to a local Ollama server. Start Ollama, install a model (for example, `ollama pull qwen2.5:0.5b-instruct`), then use the server URL and model name shown in the AI panel. The default server URL is `http://localhost:11434`.
+
+Airlytics sends summary statistics and up to 20 sampled measurements to the configured Ollama server; it does not send the original CSV. If Ollama rejects the app's cross-origin request, allow the app origin in `OLLAMA_ORIGINS` and restart Ollama (Vite: `http://localhost:1420`; desktop on Windows: `http://tauri.localhost`; desktop on macOS/Linux: `tauri://localhost`). Avoid using a wildcard origin.
 
 ## Recommended IDE Setup
 

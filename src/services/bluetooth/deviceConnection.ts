@@ -1,5 +1,4 @@
 export const AIRLYTICS_BLE_SERVICE_UUID = "7b2e0001-6d3a-4f8c-9a21-4d8f2b6c1000";
-const WIFI_PROVISIONING_SERVICE_UUID = "7b2e1000-6d3a-4f8c-9a21-4d8f2b6c1000";
 
 type BluetoothRequestOptions = {
   filters?: Array<{ services: string[] }>;
@@ -9,6 +8,7 @@ type BluetoothRequestOptions = {
 
 type BluetoothGatt = {
   connect: () => Promise<unknown>;
+  disconnect?: () => void;
 };
 
 export type BluetoothPeripheral = {
@@ -73,11 +73,11 @@ export async function connectAirlyticsDevice(showAllDevices = false): Promise<Bl
     const options: BluetoothRequestOptions = showAllDevices
       ? {
           acceptAllDevices: true,
-          optionalServices: [AIRLYTICS_BLE_SERVICE_UUID, WIFI_PROVISIONING_SERVICE_UUID],
+          optionalServices: [AIRLYTICS_BLE_SERVICE_UUID],
         }
       : {
           filters: [{ services: [AIRLYTICS_BLE_SERVICE_UUID] }],
-          optionalServices: [WIFI_PROVISIONING_SERVICE_UUID],
+          optionalServices: [AIRLYTICS_BLE_SERVICE_UUID],
         };
     device = await bluetooth.requestDevice(options);
   } catch (error) {

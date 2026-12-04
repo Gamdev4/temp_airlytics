@@ -3,6 +3,7 @@ import {
   parseAirQualityCsv,
   type AirQualityRecord,
 } from "../services/analysis/parseAirQualityCsv";
+import { LocalAnalysisChat } from "./LocalAnalysisChat";
 
 type MeasurementKey = "pm1" | "pm25" | "pm10" | "temperature" | "humidity";
 type Axis = "left" | "right";
@@ -455,6 +456,11 @@ export function AnalysisPage() {
               <SummaryCard label="Firmware" value={latest.firmware ?? "—"} />
             </div>
           </details>
+        </div>
+      )}
+      {records && (
+        <div className="mt-6">
+          <LocalAnalysisChat records={records} />
         </div>
       )}
     </section>
