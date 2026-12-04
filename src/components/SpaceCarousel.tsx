@@ -171,7 +171,7 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
         </div>
         <div className="flex items-center gap-2 pb-1">
           <button
-            className="grid size-8 place-items-center rounded-full border border-white/10 bg-white/[0.04] transition hover:-translate-y-0.5 hover:bg-white/10 sm:size-9"
+            className="grid size-8 place-items-center rounded-full border border-white/10 bg-white/4 transition hover:-translate-y-0.5 hover:bg-white/10 sm:size-9"
             onClick={() => moveSpace(-1)}
             aria-label="Espacio anterior"
           >
@@ -182,7 +182,7 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
             <span className="font-normal text-[#76847a]">/ {String(spaces.length).padStart(2, "0")}</span>
           </span>
           <button
-            className="grid size-8 place-items-center rounded-full border border-white/10 bg-white/[0.04] transition hover:-translate-y-0.5 hover:bg-white/10 sm:size-9"
+            className="grid size-8 place-items-center rounded-full border border-white/10 bg-white/4 transition hover:-translate-y-0.5 hover:bg-white/10 sm:size-9"
             onClick={() => moveSpace(1)}
             aria-label="Espacio siguiente"
           >

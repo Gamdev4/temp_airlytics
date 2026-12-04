@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { DevicePairing } from "./DevicePairing";
+import { WifiConfiguration } from "./WifiConfiguration";
 import type { BluetoothPeripheral } from "../services/bluetooth/deviceConnection";
 
 const steps = [
@@ -8,12 +9,6 @@ const steps = [
   "Acceso a Supabase",
   "KEY de identificación",
   "Crear tu cuenta",
-];
-
-const networks = [
-  { name: "Casa_Invernadero", signal: "Señal buena" },
-  { name: "Casa_Invitados", signal: "Media" },
-  { name: "Oficina_2.4G", signal: "Débil" },
 ];
 
 function QRCodePreview() {
@@ -37,8 +32,6 @@ type OnboardingProps = {
 export function Onboarding({ onComplete }: OnboardingProps) {
   const [step, setStep] = useState(0);
   const [linkedDevice, setLinkedDevice] = useState<BluetoothPeripheral | null>(null);
-  const [selectedNetwork, setSelectedNetwork] = useState(networks[0].name);
-  const [password, setPassword] = useState("");
   const [projectUrl, setProjectUrl] = useState("");
   const [serviceKey, setServiceKey] = useState("");
   const [allowWrites, setAllowWrites] = useState(true);
@@ -133,36 +126,15 @@ export function Onboarding({ onComplete }: OnboardingProps) {
                   ESP32 conectado · {linkedDevice.name || "Dispositivo sin nombre"}
                 </p>
               )}
-              <div className="network-list" role="radiogroup" aria-label="Redes Wi-Fi disponibles">
-                {networks.map((network) => (
-                  <button
-                    aria-checked={selectedNetwork === network.name}
-                    className={`network-option ${selectedNetwork === network.name ? "selected" : ""}`}
-                    key={network.name}
-                    onClick={() => setSelectedNetwork(network.name)}
-                    role="radio"
-                    type="button"
-                  >
-                    <span className="wifi-glyph" aria-hidden="true">⌁</span>
-                    <strong>{network.name}</strong>
-                    <span className="network-signal"><span className="lock-glyph" aria-hidden="true">▣</span>{network.signal}</span>
-                  </button>
-                ))}
-              </div>
-              <label className="field-label">
-                Contraseña de {selectedNetwork}
-                <input
-                  autoComplete="new-password"
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Introduce la contraseña de la red"
-                  type="password"
-                  value={password}
+              {linkedDevice ? (
+                <WifiConfiguration
+                  device={linkedDevice}
+                  onBack={previousStep}
+                  onContinue={nextStep}
                 />
-              </label>
-              <div className="button-row">
-                <button className="secondary-button" onClick={previousStep} type="button">Volver</button>
-                <button className="primary-button" onClick={nextStep} type="button">Probar conexión y continuar <span aria-hidden="true">→</span></button>
-              </div>
+              ) : (
+                <p className="pairing-error" role="alert">No hay un dispositivo Bluetooth conectado. Vuelve al paso anterior.</p>
+              )}
             </>
           )}
 
