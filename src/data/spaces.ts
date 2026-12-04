@@ -51,9 +51,6 @@ export const spaces: Space[] = [
 
 export const navigation: NavigationItem[] = [
   { label: "Inicio", icon: "⌂" },
-  { label: "Equipos", icon: "▦" },
   { label: "Conectar", icon: "⌁" },
-  { label: "Sync/API", icon: "↻" },
   { label: "Análisis", icon: "⌁" },
-  { label: "Perfil", icon: "◉" },
 ];

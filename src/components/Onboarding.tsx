@@ -239,7 +239,12 @@ export function Onboarding({ onComplete }: OnboardingProps) {
         </div>
         <footer className="onboarding-footer">
           <span>Configuración segura</span>
-          <span>Airlytics · Tu espacio, tus datos</span>
+          <div className="onboarding-footer-actions">
+            <span>Airlytics · Tu espacio, tus datos</span>
+            <button className="skip-onboarding-button" onClick={onComplete} type="button">
+              Omitir
+            </button>
+          </div>
         </footer>
       </section>
     </main>

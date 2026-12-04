@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BottomNavigation } from "./components/BottomNavigation";
 import { Header } from "./components/Header";
+import { AnalysisPage } from "./components/AnalysisPage";
 import { HomePage } from "./components/HomePage";
 import { Onboarding } from "./components/Onboarding";
 import { PlaceholderPage } from "./components/PlaceholderPage";
@@ -11,7 +12,6 @@ function App() {
   const [onboardingComplete, setOnboardingComplete] = useState(false);
   const [activeSpace, setActiveSpace] = useState(1);
   const [currentPage, setCurrentPage] = useState("Inicio");
-  const selectedSpace = spaces[activeSpace];
   const isHome = currentPage === "Inicio";
 
   function enterSpace(space: Space) {
@@ -34,10 +34,11 @@ function App() {
           onSelectSpace={setActiveSpace}
           onEnterSpace={enterSpace}
         />
+      ) : currentPage === "Análisis" ? (
+        <AnalysisPage />
       ) : (
         <PlaceholderPage
           currentPage={currentPage}
-          space={selectedSpace}
           navigation={navigation}
           onGoHome={() => setCurrentPage("Inicio")}
         />
