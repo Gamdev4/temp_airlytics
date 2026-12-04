@@ -10,7 +10,7 @@ type HomePageProps = {
 
 export function HomePage({ spaces, activeSpace, onSelectSpace, onEnterSpace }: HomePageProps) {
   return (
-    <section className="mx-auto mt-[60px] w-full max-w-[1440px] sm:mt-[70px]" aria-label="Espacios disponibles">
+    <section className="mx-auto mt-15 w-full max-w-360 sm:mt-17.5" aria-label="Espacios disponibles">
       <SpaceCarousel
         spaces={spaces}
         activeSpace={activeSpace}

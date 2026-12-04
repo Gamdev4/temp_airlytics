@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "ambiente",
+  "productName": "airlytics",
   "version": "0.1.0",
-  "identifier": "com.gamdev4.ambiente",
+  "identifier": "com.gamdev4.airlytics",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "ambiente",
+        "title": "airlytics",
         "width": 800,
         "height": 600
       }

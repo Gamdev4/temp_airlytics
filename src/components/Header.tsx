@@ -11,7 +11,7 @@ export function Header({ currentPage, onGoHome }: HeaderProps) {
         onClick={onGoHome}
         aria-label="Ir al inicio"
       >
-        <strong className="font-bold">Terra</strong>
+        <strong className="font-bold">Airlytics</strong>
         <span className="text-[#9aa79e]">/ {currentPage === "Inicio" ? "Espacios" : currentPage}</span>
       </button>
       <div className="flex items-center gap-2 sm:gap-4">

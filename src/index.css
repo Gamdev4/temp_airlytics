@@ -34,3 +34,689 @@ button:focus-visible {
   outline: 2px solid #f6b58c;
   outline-offset: 4px;
 }
+
+.onboarding-shell {
+  --onboarding-bg: #09120f;
+  --onboarding-panel: #111d18;
+  --onboarding-muted: #9aa9a0;
+  --onboarding-peach: #f5b58d;
+  display: grid;
+  grid-template-columns: minmax(340px, 42%) 1fr;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--onboarding-bg);
+  color: #f2f4ee;
+}
+
+.onboarding-sidebar {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(32px, 4vw, 58px);
+  background:
+    radial-gradient(ellipse at 38% 10%, rgba(35, 101, 75, 0.48), transparent 50%),
+    linear-gradient(155deg, #123b2d, #0b211a 70%, #091712);
+}
+
+.onboarding-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(151, 221, 175, 0.45);
+  border-radius: 9px;
+  background: rgba(57, 145, 105, 0.28);
+  transform: rotate(-8deg);
+}
+
+.brand-mark span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #90d9a8;
+  box-shadow: 0 0 14px rgba(144, 217, 168, 0.65);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.orb-peach {
+  top: 12%;
+  right: 2%;
+  width: clamp(140px, 24vw, 270px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 38% 32%, #ffd0a8, #f3a978 78%);
+  box-shadow: 0 0 48px rgba(245, 181, 141, 0.12);
+}
+
+.orb-green {
+  bottom: 17%;
+  left: -9%;
+  width: clamp(150px, 25vw, 280px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 40% 40%, #4cc68d, #258d65 75%);
+  box-shadow: 0 0 55px rgba(65, 191, 131, 0.2);
+}
+
+.orb-blue {
+  right: -14%;
+  bottom: 8%;
+  width: clamp(125px, 20vw, 220px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 40% 40%, #3b92ae, #1d5e75 74%);
+  opacity: 0.66;
+}
+
+.onboarding-progress {
+  position: relative;
+  z-index: 1;
+  max-width: 290px;
+  margin-bottom: 4vh;
+}
+
+.onboarding-progress > p {
+  margin: 0 0 20px;
+  color: rgba(231, 245, 235, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.onboarding-progress ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.onboarding-progress li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(227, 236, 229, 0.48);
+  font-size: 14px;
+  transition: color 180ms ease;
+}
+
+.step-number {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(234, 244, 236, 0.1);
+  color: rgba(243, 246, 239, 0.65);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.onboarding-progress li.is-current {
+  color: #f5f4ed;
+  font-weight: 650;
+}
+
+.onboarding-progress li.is-current .step-number {
+  background: var(--onboarding-peach);
+  color: #2b211b;
+}
+
+.onboarding-progress li.is-complete {
+  color: #88d9a6;
+}
+
+.onboarding-progress li.is-complete .step-number {
+  background: rgba(84, 184, 123, 0.2);
+  color: #8de2aa;
+}
+
+.onboarding-content {
+  display: flex;
+  min-width: 0;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 6vw, 88px);
+}
+
+.onboarding-panel {
+  width: min(100%, 520px);
+  margin: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #82c99b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.onboarding-panel h1 {
+  margin: 0;
+  color: #f3f4ee;
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 720;
+  letter-spacing: -1.35px;
+  line-height: 1.14;
+}
+
+.step-description {
+  max-width: 500px;
+  margin: 14px 0 24px;
+  color: var(--onboarding-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.mode-switch,
+.key-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mode-switch {
+  margin-bottom: 24px;
+}
+
+.mode-switch button,
+.secondary-button {
+  min-height: 36px;
+  border: 1px solid rgba(205, 221, 210, 0.1);
+  border-radius: 999px;
+  background: rgba(232, 241, 234, 0.08);
+  color: #c4cec7;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.mode-switch button {
+  padding: 0 16px;
+}
+
+.mode-switch button.selected {
+  border-color: transparent;
+  background: var(--onboarding-peach);
+  color: #30221a;
+}
+
+.device-discovery {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.72fr) 1.28fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.radar {
+  position: relative;
+  display: grid;
+  width: min(100%, 190px);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.radar span {
+  position: absolute;
+  inset: calc(var(--ring) * 1%);
+  border: 1px solid rgba(76, 182, 121, 0.29);
+  border-radius: 50%;
+}
+
+.radar span:nth-child(1) { --ring: 0; }
+.radar span:nth-child(2) { --ring: 17; }
+.radar span:nth-child(3) { --ring: 34; }
+
+.radar i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #82dba2;
+  box-shadow: 0 0 20px rgba(130, 219, 162, 0.65);
+}
+
+.device-card {
+  padding: 17px;
+  border: 1px solid rgba(191, 214, 198, 0.13);
+  border-radius: 17px;
+  background: rgba(227, 241, 231, 0.055);
+}
+
+.device-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.device-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(245, 181, 141, 0.13);
+  color: var(--onboarding-peach);
+  font-size: 24px;
+}
+
+.device-card-top strong {
+  display: block;
+  font-size: 13px;
+}
+
+.device-card-top p {
+  margin: 5px 0 0;
+  color: var(--onboarding-muted);
+  font-size: 11px;
+}
+
+.primary-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--onboarding-peach);
+  color: #2a211b;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.primary-button:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.device-card .primary-button,
+.button-row .primary-button {
+  width: 100%;
+}
+
+.device-card .primary-button:disabled,
+.discover-all-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.discover-all-button {
+  display: block;
+  margin: 11px auto 0;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #c4cec7;
+  cursor: pointer;
+  font-size: 11px;
+  text-decoration: underline;
+  text-decoration-color: rgba(196, 206, 199, 0.45);
+  text-underline-offset: 3px;
+}
+
+.discover-all-button:hover {
+  color: var(--onboarding-peach);
+}
+
+.pairing-status,
+.pairing-error {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pairing-status {
+  color: var(--onboarding-muted);
+}
+
+.pairing-error {
+  color: #ff9a89;
+}
+
+.connected-device-note {
+  margin: -8px 0 18px;
+  color: #83d29b;
+  font-size: 12px;
+}
+
+.network-list {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 20px;
+}
+
+.network-option {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid rgba(205, 221, 210, 0.1);
+  border-radius: 13px;
+  background: rgba(232, 241, 234, 0.06);
+  color: #e5e9e3;
+  cursor: pointer;
+  text-align: left;
+}
+
+.network-option.selected {
+  border-color: rgba(245, 181, 141, 0.78);
+  background: rgba(245, 181, 141, 0.09);
+}
+
+.wifi-glyph {
+  color: var(--onboarding-peach);
+  font-size: 20px;
+}
+
+.network-option strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.network-signal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--onboarding-muted);
+  font-size: 11px;
+}
+
+.lock-glyph {
+  color: var(--onboarding-peach);
+}
+
+.field-label {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  color: #9eada3;
+  font-size: 12px;
+}
+
+.field-label input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid rgba(204, 221, 209, 0.14);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(228, 238, 230, 0.065);
+  color: #f0f3ed;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.field-label input::placeholder {
+  color: #75867b;
+}
+
+.field-label input:focus {
+  border-color: rgba(245, 181, 141, 0.8);
+  background: rgba(228, 238, 230, 0.09);
+}
+
+.permission-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 22px 0;
+  color: #c4cec7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.permission-note input {
+  accent-color: #82dba2;
+}
+
+.permission-note strong {
+  color: #f0f2ed;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.button-row .secondary-button {
+  flex: 0 0 94px;
+}
+
+.secondary-button {
+  padding: 0 15px;
+}
+
+.secondary-button:hover {
+  border-color: rgba(245, 181, 141, 0.48);
+  color: #f4c09c;
+}
+
+.security-note,
+.privacy-note {
+  margin: 15px 0 0;
+  color: #84948a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.security-note span {
+  margin-right: 5px;
+  color: #87d5a0;
+}
+
+.device-key {
+  display: grid;
+  min-height: 82px;
+  place-items: center;
+  margin: 27px 0 14px;
+  border: 1px solid rgba(245, 181, 141, 0.8);
+  border-radius: 18px;
+  color: var(--onboarding-peach);
+  font-size: clamp(20px, 2.4vw, 27px);
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.key-actions .secondary-button {
+  width: 112px;
+}
+
+.connection-checks {
+  display: grid;
+  gap: 8px;
+  margin: 23px 0;
+  padding: 0;
+  color: #83d29b;
+  font-size: 13px;
+  list-style: none;
+}
+
+.connection-checks li::before {
+  content: "✓";
+  margin-right: 8px;
+}
+
+.qr-preview {
+  position: absolute;
+  z-index: 2;
+  width: 92px;
+  height: 92px;
+  margin: -104px 0 0 130px;
+  padding: 8px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 12px 40px #0008;
+}
+
+.qr-preview svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.form-error {
+  color: #ff9a89;
+  font-size: 12px;
+}
+
+.device-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0 10px;
+  padding: 9px 13px;
+  border: 1px solid rgba(205, 221, 210, 0.08);
+  border-radius: 999px;
+  background: rgba(232, 241, 234, 0.08);
+  color: #e7e9e2;
+  font-size: 11px;
+}
+
+.device-badge > span,
+.device-badge i {
+  color: var(--onboarding-peach);
+}
+
+.account-form .field-label {
+  margin: 12px 0;
+}
+
+.account-form .button-row {
+  margin-top: 18px;
+}
+
+.onboarding-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #65756a;
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .onboarding-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-sidebar {
+    min-height: auto;
+    padding: 23px 24px 16px;
+  }
+
+  .onboarding-brand {
+    font-size: 19px;
+  }
+
+  .orb {
+    display: none;
+  }
+
+  .onboarding-progress {
+    max-width: none;
+    margin: 23px 0 0;
+  }
+
+  .onboarding-progress > p {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .onboarding-progress ol {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .onboarding-progress li {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    text-align: center;
+  }
+
+  .step-number {
+    width: 25px;
+    height: 25px;
+    flex-basis: 25px;
+  }
+
+  .onboarding-content {
+    min-height: auto;
+    padding: 36px 24px 20px;
+  }
+
+  .onboarding-panel {
+    margin: 0 auto;
+  }
+
+  .onboarding-panel h1 {
+    font-size: 30px;
+  }
+
+  .device-discovery {
+    grid-template-columns: 90px 1fr;
+    gap: 12px;
+  }
+
+  .radar {
+    width: 90px;
+  }
+
+  .device-card {
+    padding: 13px;
+  }
+
+  .onboarding-footer {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 390px) {
+  .onboarding-progress li {
+    font-size: 8px;
+  }
+
+  .network-option {
+    padding: 0 10px;
+  }
+
+  .network-signal {
+    font-size: 10px;
+  }
+
+  .device-card-top strong {
+    font-size: 11px;
+  }
+}

@@ -2,11 +2,13 @@ import { useState } from "react";
 import { BottomNavigation } from "./components/BottomNavigation";
 import { Header } from "./components/Header";
 import { HomePage } from "./components/HomePage";
+import { Onboarding } from "./components/Onboarding";
 import { PlaceholderPage } from "./components/PlaceholderPage";
 import { navigation, spaces } from "./data/spaces";
 import type { Space } from "./types";
 
 function App() {
+  const [onboardingComplete, setOnboardingComplete] = useState(false);
   const [activeSpace, setActiveSpace] = useState(1);
   const [currentPage, setCurrentPage] = useState("Inicio");
   const selectedSpace = spaces[activeSpace];
@@ -15,6 +17,10 @@ function App() {
   function enterSpace(space: Space) {
     setActiveSpace(spaces.indexOf(space));
     setCurrentPage(space.name);
+  }
+
+  if (!onboardingComplete) {
+    return <Onboarding onComplete={() => setOnboardingComplete(true)} />;
   }
 
   return (

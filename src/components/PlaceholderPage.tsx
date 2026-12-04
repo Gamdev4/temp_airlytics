@@ -18,7 +18,7 @@ export function PlaceholderPage({ currentPage, space, navigation, onGoHome }: Pl
           style={{ backgroundColor: space.accent }}
         />
         <span className="absolute top-[26px] left-[clamp(30px,6vw,68px)] text-[10px] font-bold tracking-[1.4px] text-[#a4b1a6]">
-          TERRA / {currentPage.toUpperCase()}
+          AIRLYTICS / {currentPage.toUpperCase()}
         </span>
         <span className="absolute top-6 right-[30px] grid size-11 place-items-center rounded-[15px] border border-white/10 text-[22px]" style={{ color: space.accent }} aria-hidden="true">
           {icon}
