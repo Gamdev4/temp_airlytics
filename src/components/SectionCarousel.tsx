@@ -1,15 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Space } from "../types";
-import { SpaceCard } from "./SpaceCard";
+import type { HomeSection } from "../types";
+import { SectionCard } from "./SectionCard";
 
-type SpaceCarouselProps = {
-  spaces: Space[];
-  activeSpace: number;
+type SectionCarouselProps = {
+  sections: HomeSection[];
+  activeSection: number;
   onSelect: (index: number) => void;
-  onEnter: (space: Space) => void;
+  onEnter: (section: HomeSection) => void;
 };
 
-export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceCarouselProps) {
+export function SectionCarousel({ sections, activeSection, onSelect, onEnter }: SectionCarouselProps) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const dragRef = useRef<{
@@ -28,7 +28,7 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
   const suppressClick = useRef(false);
   const [isDragging, setIsDragging] = useState(false);
 
-  function scrollToSpace(index: number, behavior: ScrollBehavior = "smooth") {
+  function scrollToSection(index: number, behavior: ScrollBehavior = "smooth") {
     const carousel = carouselRef.current;
     const card = cardRefs.current[index];
     if (!carousel || !card) return;
@@ -42,28 +42,28 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
   }
 
   useLayoutEffect(() => {
-    const shouldScroll = requestedIndex.current === activeSpace;
+    const shouldScroll = requestedIndex.current === activeSection;
     requestedIndex.current = null;
     if (shouldScroll || !hasMounted.current) {
-      scrollToSpace(activeSpace, hasMounted.current ? "smooth" : "instant");
+      scrollToSection(activeSection, hasMounted.current ? "smooth" : "instant");
     }
     hasMounted.current = true;
-  }, [activeSpace]);
+  }, [activeSection]);
 
   useEffect(() => () => {
     if (scrollSyncTimeout.current) clearTimeout(scrollSyncTimeout.current);
   }, []);
 
-  function selectSpace(index: number) {
+  function selectSection(index: number) {
     requestedIndex.current = index;
     onSelect(index);
   }
 
-  function moveSpace(direction: number) {
-    selectSpace((activeSpace + direction + spaces.length) % spaces.length);
+  function moveSection(direction: number) {
+    selectSection((activeSection + direction + sections.length) % sections.length);
   }
 
-  function syncActiveSpace() {
+  function syncActiveSection() {
     if (dragRef.current) return;
     if (scrollSyncTimeout.current) clearTimeout(scrollSyncTimeout.current);
     scrollSyncTimeout.current = setTimeout(() => {
@@ -79,10 +79,10 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
           const distance = Math.abs(cardRect.left + cardRect.width / 2 - carouselCenter);
           return distance < nearest.distance ? { index, distance } : nearest;
         },
-        { index: activeSpace, distance: Number.POSITIVE_INFINITY },
+        { index: activeSection, distance: Number.POSITIVE_INFINITY },
       ).index;
 
-      if (nearestIndex !== activeSpace) onSelect(nearestIndex);
+      if (nearestIndex !== activeSection) onSelect(nearestIndex);
     }, 140);
   }
 
@@ -96,7 +96,7 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
       startY: event.clientY,
       startTime: performance.now(),
       startScrollLeft: event.currentTarget.scrollLeft,
-      startIndex: activeSpace,
+      startIndex: activeSection,
       axis: event.pointerType === "mouse" ? "horizontal" : "pending",
       moved: false,
     };
@@ -134,7 +134,7 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
       drag.axis === "horizontal" &&
       (Math.abs(distance) >= swipeThreshold || (Math.abs(distance) >= 12 && velocity >= 0.3));
     const targetIndex = shouldAdvance
-      ? (drag.startIndex + (distance < 0 ? 1 : -1) + spaces.length) % spaces.length
+      ? (drag.startIndex + (distance < 0 ? 1 : -1) + sections.length) % sections.length
       : drag.startIndex;
 
     suppressClick.current = drag.moved;
@@ -142,10 +142,10 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
     setIsDragging(false);
     if (scrollSyncTimeout.current) clearTimeout(scrollSyncTimeout.current);
 
-    if (targetIndex !== activeSpace) {
-      selectSpace(targetIndex);
+    if (targetIndex !== activeSection) {
+      selectSection(targetIndex);
     } else {
-      scrollToSpace(targetIndex);
+      scrollToSection(targetIndex);
     }
   }
 
@@ -157,34 +157,34 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
   }
 
   function focusNeighbor(index: number) {
-    moveSpace(index > activeSpace ? 1 : -1);
+    moveSection(index > activeSection ? 1 : -1);
   }
 
   return (
     <>
       <div className="mx-auto mb-5 flex w-[var(--slide-width)] items-end justify-between">
         <div>
-          <p className="mb-2 text-[10px] font-bold tracking-[1.8px] text-[#91a599]">TU ESPACIO DE TRABAJO</p>
+          <p className="mb-2 text-[10px] font-bold tracking-[1.8px] text-[#91a599]">SECCIONES</p>
           <h1 className="text-[26px] font-semibold tracking-[-1.4px] sm:text-[clamp(24px,3vw,34px)]">
-            Un lugar para cada idea.
+            Explora Airlytics.
           </h1>
         </div>
         <div className="flex items-center gap-2 pb-1">
           <button
             className="grid size-8 place-items-center rounded-full border border-white/10 bg-white/4 transition hover:-translate-y-0.5 hover:bg-white/10 sm:size-9"
-            onClick={() => moveSpace(-1)}
-            aria-label="Espacio anterior"
+            onClick={() => moveSection(-1)}
+            aria-label="Sección anterior"
           >
             ←
           </button>
           <span className="min-w-[55px] text-center text-xs font-semibold">
-            {String(activeSpace + 1).padStart(2, "0")}{" "}
-            <span className="font-normal text-[#76847a]">/ {String(spaces.length).padStart(2, "0")}</span>
+            {String(activeSection + 1).padStart(2, "0")}{" "}
+            <span className="font-normal text-[#76847a]">/ {String(sections.length).padStart(2, "0")}</span>
           </span>
           <button
             className="grid size-8 place-items-center rounded-full border border-white/10 bg-white/4 transition hover:-translate-y-0.5 hover:bg-white/10 sm:size-9"
-            onClick={() => moveSpace(1)}
-            aria-label="Espacio siguiente"
+            onClick={() => moveSection(1)}
+            aria-label="Sección siguiente"
           >
             →
           </button>
@@ -194,25 +194,25 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
       <div
         className={`relative left-1/2 -ml-[50vw] h-[min(72vh,540px)] min-h-[440px] w-screen touch-pan-y overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${isDragging ? "cursor-grabbing snap-none scroll-auto select-none" : "cursor-grab snap-x snap-mandatory scroll-smooth"}`}
         ref={carouselRef}
-        onScroll={syncActiveSpace}
+        onScroll={syncActiveSection}
         onClickCapture={handleClickCapture}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
-        aria-label="Carrusel de espacios"
+        aria-label="Carrusel de secciones"
         role="region"
         tabIndex={0}
       >
         <div className="flex h-full w-max gap-6 px-[calc((100vw-var(--slide-width))/2)]">
-          {spaces.map((space, index) => (
-            <SpaceCard
-              key={space.name}
-              space={space}
+          {sections.map((section, index) => (
+            <SectionCard
+              key={section.name}
+              section={section}
               index={index}
-              isActive={activeSpace === index}
+              isActive={activeSection === index}
               cardRef={(element) => { cardRefs.current[index] = element; }}
-              onFocusSpace={focusNeighbor}
+              onFocusSection={focusNeighbor}
               onEnter={onEnter}
             />
           ))}
@@ -220,14 +220,14 @@ export function SpaceCarousel({ spaces, activeSpace, onSelect, onEnter }: SpaceC
       </div>
 
       <div className="mt-4 flex flex-col items-center gap-2.5">
-        <div className="flex items-center gap-2" aria-label="Seleccionar espacio">
-          {spaces.map((space, index) => (
+        <div className="flex items-center gap-2" aria-label="Seleccionar sección">
+          {sections.map((section, index) => (
             <button
-              className={`h-2 rounded-full transition-all ${activeSpace === index ? "w-[19px] bg-[#f6b58c]" : "w-2 bg-white/30"}`}
-              key={space.name}
-              onClick={() => selectSpace(index)}
-              aria-label={`Mostrar ${space.name}`}
-              aria-current={activeSpace === index ? "true" : undefined}
+              className={`h-2 rounded-full transition-all ${activeSection === index ? "w-[19px] bg-[#f6b58c]" : "w-2 bg-white/30"}`}
+              key={section.name}
+              onClick={() => selectSection(index)}
+              aria-label={`Mostrar ${section.name}`}
+              aria-current={activeSection === index ? "true" : undefined}
             />
           ))}
         </div>

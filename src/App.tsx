@@ -5,18 +5,18 @@ import { AnalysisPage } from "./components/AnalysisPage";
 import { HomePage } from "./components/HomePage";
 import { Onboarding } from "./components/Onboarding";
 import { PlaceholderPage } from "./components/PlaceholderPage";
-import { navigation, spaces } from "./data/spaces";
-import type { Space } from "./types";
+import { navigation, sections } from "./data/sections";
+import type { HomeSection } from "./types";
 
 function App() {
   const [onboardingComplete, setOnboardingComplete] = useState(false);
-  const [activeSpace, setActiveSpace] = useState(1);
+  const [activeSection, setActiveSection] = useState(0);
   const [currentPage, setCurrentPage] = useState("Inicio");
   const isHome = currentPage === "Inicio";
 
-  function enterSpace(space: Space) {
-    setActiveSpace(spaces.indexOf(space));
-    setCurrentPage(space.name);
+  function enterSection(section: HomeSection) {
+    setActiveSection(sections.indexOf(section));
+    setCurrentPage(section.name);
   }
 
   if (!onboardingComplete) {
@@ -29,10 +29,10 @@ function App() {
 
       {isHome ? (
         <HomePage
-          spaces={spaces}
-          activeSpace={activeSpace}
-          onSelectSpace={setActiveSpace}
-          onEnterSpace={enterSpace}
+          sections={sections}
+          activeSection={activeSection}
+          onSelectSection={setActiveSection}
+          onEnterSection={enterSection}
         />
       ) : currentPage === "Análisis" ? (
         <AnalysisPage />

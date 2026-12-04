@@ -1,21 +1,21 @@
-import type { Space } from "../types";
-import { SpaceCarousel } from "./SpaceCarousel";
+import type { HomeSection } from "../types";
+import { SectionCarousel } from "./SectionCarousel";
 
 type HomePageProps = {
-  spaces: Space[];
-  activeSpace: number;
-  onSelectSpace: (index: number) => void;
-  onEnterSpace: (space: Space) => void;
+  sections: HomeSection[];
+  activeSection: number;
+  onSelectSection: (index: number) => void;
+  onEnterSection: (section: HomeSection) => void;
 };
 
-export function HomePage({ spaces, activeSpace, onSelectSpace, onEnterSpace }: HomePageProps) {
+export function HomePage({ sections, activeSection, onSelectSection, onEnterSection }: HomePageProps) {
   return (
-    <section className="mx-auto mt-15 w-full max-w-360 sm:mt-17.5" aria-label="Espacios disponibles">
-      <SpaceCarousel
-        spaces={spaces}
-        activeSpace={activeSpace}
-        onSelect={onSelectSpace}
-        onEnter={onEnterSpace}
+    <section className="mx-auto mt-15 w-full max-w-360 sm:mt-17.5" aria-label="Secciones disponibles">
+      <SectionCarousel
+        sections={sections}
+        activeSection={activeSection}
+        onSelect={onSelectSection}
+        onEnter={onEnterSection}
       />
     </section>
   );

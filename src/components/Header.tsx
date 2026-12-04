@@ -12,7 +12,7 @@ export function Header({ currentPage, onGoHome }: HeaderProps) {
         aria-label="Ir al inicio"
       >
         <strong className="font-bold">Airlytics</strong>
-        <span className="text-[#9aa79e]">/ {currentPage === "Inicio" ? "Espacios" : currentPage}</span>
+        <span className="text-[#9aa79e]">/ {currentPage === "Inicio" ? "Secciones" : currentPage}</span>
       </button>
       <div className="flex items-center gap-2 sm:gap-4">
         <span className="font-sans text-lg font-extrabold tracking-[-1px] sm:text-2xl">

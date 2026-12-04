@@ -1,12 +1,9 @@
-export type Space = {
+export type HomeSection = {
   name: string;
   description: string;
-  metric: string;
-  metricLabel: string;
-  temperature: string;
   color: string;
   accent: string;
-  alert?: string;
+  icon: string;
 };
 
 export type NavigationItem = {
